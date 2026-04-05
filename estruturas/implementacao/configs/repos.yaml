@@ -1,0 +1,46 @@
+# repos.yaml - Template de Repositórios Git
+#==============================================================================
+# Adicione seus repositórios git self-hosted aqui
+# Os repositórios serão sincronizados pelo skillmgr.sh
+#==============================================================================
+
+repositories:
+  #---------------------------------------------------------------------------
+  # Repositório Core - Skills oficiais/base
+  #---------------------------------------------------------------------------
+  - name: skills-core
+    url: https://git.example.com/skills/core.git
+    branch: main
+    enabled: false  # Mude para true quando configurar
+    priority: 1
+    description: Skills core/obiciais do OpenClaw
+
+  #---------------------------------------------------------------------------
+  # Repositório Customizado - Suas skills próprias
+  #---------------------------------------------------------------------------
+  - name: skills-custom
+    url: https://git.example.com/skills/custom.git
+    branch: main
+    enabled: false  # Mude para true quando configurar
+    priority: 2
+    description: Skills customizadas do usuário
+
+  #---------------------------------------------------------------------------
+  # Repositório Community - Skills da comunidade
+  #---------------------------------------------------------------------------
+  - name: skills-community
+    url: https://git.example.com/skills/community.git
+    branch: main
+    enabled: false
+    priority: 3
+    description: Skills da comunidade (verifique antes de instalar)
+
+  #---------------------------------------------------------------------------
+  # Exemplo: Repositório de Empresa
+  #---------------------------------------------------------------------------
+  # - name: skills-empresa
+  #   url: https://git.seu-dominio.com/agent/skills-empresa.git
+  #   branch: production
+  #   enabled: false
+  #   priority: 1
+  #   description: Skills específicas da empresa

@@ -1,0 +1,106 @@
+# integrations.yaml - Configuração de Integrações
+#==============================================================================
+# Configure suas integrações com serviços externos aqui
+#==============================================================================
+
+#-----------------------------------------------------------------------------
+# GOOGLE WORKSPACE (Gmail, Calendar, Drive)
+#-----------------------------------------------------------------------------
+google:
+  enabled: false
+  account: "seu@email.com"
+  
+  # Escopos solicitados
+  scopes:
+    - gmail.readonly
+    - gmail.send
+    - calendar
+    - drive.readonly
+  
+  # Configuração via gog CLI:
+  # 1. gog auth credentials /path/to/client_secret.json
+  # 2. gog auth add seu@email.com --services gmail,calendar,drive
+  
+#-----------------------------------------------------------------------------
+# WHATSAPP (via wacli)
+#-----------------------------------------------------------------------------
+whatsapp:
+  enabled: false
+  
+  # Configuração via wacli:
+  # 1. wacli setup
+  # 2. Escaneie o QR code
+  
+  # Número conectado
+  phone: ""
+  
+#-----------------------------------------------------------------------------
+# TELEGRAM
+#-----------------------------------------------------------------------------
+telegram:
+  enabled: true
+  
+  # Token do bot (obtido via BotFather)
+  bot_token: ""
+  
+  # Canais/grupos permitidos
+  allowed_chats:
+    - "direct:338233914"  # ID do usuário
+  
+  # Require mention para grupos
+  require_mention: true
+
+#-----------------------------------------------------------------------------
+# SLACK
+#-----------------------------------------------------------------------------
+slack:
+  enabled: false
+  
+  # Workspace Slack
+  workspace: ""
+  
+  # Bot Token (xoxb-...)
+  bot_token: ""
+  
+  # Canais de notificação
+  notification_channels:
+    - "#general"
+    - "#alerts"
+  
+  # Config via skill:
+  # 1. Instale skill slack
+  # 2. Configure via interface
+
+#-----------------------------------------------------------------------------
+# GITHUB
+#-----------------------------------------------------------------------------
+github:
+  enabled: false
+  
+  # Token de acesso pessoal
+  token: ""
+  
+  # Repos default para monitoramento
+  default_repos:
+    - "owner/repo1"
+    - "owner/repo2"
+  
+  # Notificações
+  notify:
+    new_issue: true
+    new_pr: true
+    ci_status: true
+
+#-----------------------------------------------------------------------------
+# OUTROS SERVIÇOS
+#-----------------------------------------------------------------------------
+
+# Serviços adicionais podem ser configurados conforme necessário
+# Exemplo genérico:
+#
+# my_service:
+#   enabled: false
+#   api_key: ""
+#   endpoint: "https://api.example.com"
+#   options:
+#     option1: "value1"

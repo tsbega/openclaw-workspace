@@ -1,0 +1,113 @@
+# schedules.yaml - Agendas de Rotinas Automatizadas
+#==============================================================================
+# Defina aqui suas rotinas programadas
+# As tarefas são executadas pelo agent via HEARTBEAT.md
+#==============================================================================
+
+#-----------------------------------------------------------------------------
+# ROTINAS DIÁRIAS
+#-----------------------------------------------------------------------------
+daily:
+  # Resumo matinal
+  - name: morning_summary
+    enabled: true
+    time: "08:00"
+    days: [mon, tue, wed, thu, fri]
+    description: "Gera resumo do dia anterior e prepara o dia"
+    tasks:
+      - "Verificar emails importantes"
+      - "Resumir eventos do calendário"
+      - "Identificar tarefas prioritárias"
+
+  # Atualização de daily notes
+  - name: daily_notes_update
+    enabled: true
+    time: "09:00"
+    days: [mon, tue, wed, thu, fri]
+    description: "Atualiza daily notes com informações do dia"
+    tasks:
+      - "Revisar tarefas pendentes"
+      - "Atualizar status de projetos"
+
+#-----------------------------------------------------------------------------
+# ROTINAS SEMANAIS
+#-----------------------------------------------------------------------------
+weekly:
+  # Revisão semanal
+  - name: weekly_review
+    enabled: true
+    time: "18:00"
+    days: [fri]
+    description: "Revisão semanal completa"
+    tasks:
+      - "Resumir accomplishments da semana"
+      - "Revisar projetos em andamento"
+      - "Planejar próxima semana"
+      - "Atualizar MEMORY.md"
+
+  # Backup semanal
+  - name: weekly_backup
+    enabled: true
+    time: "02:00"
+    days: [sun]
+    description: "Backup completo do workspace"
+    tasks:
+      - "Exportar dados"
+      - "Fazer backup de configurações"
+      - "Verificar integridade"
+
+#-----------------------------------------------------------------------------
+# ROTINAS MENSAIS
+#-----------------------------------------------------------------------------
+monthly:
+  # Fechamento mensal
+  - name: monthly_close
+    enabled: true
+    time: "10:00"
+    day: 1
+    description: "Fechamento e planejamento mensal"
+    tasks:
+      - "Relatório mensal de atividades"
+      - "Revisão de métricas"
+      - "Atualização de objetivos"
+
+#-----------------------------------------------------------------------------
+# ROTINAS PERSONALIZADAS
+#-----------------------------------------------------------------------------
+custom:
+  # Exemplo: Verificação de serviços
+  - name: health_check
+    enabled: false
+    time: "*/15 * * * *"
+    description: "Check de saúde dos serviços (a cada 15 min)"
+    tasks:
+      - "Verificar status de APIs"
+      - "Alertar se algo offline"
+
+  # Exemplo: Newsletter
+  - name: newsletter_draft
+    enabled: false
+    time: "17:00"
+    days: [wed]
+    description: "Prepara rascunho de newsletter"
+    tasks:
+      - "Coletar links da semana"
+      - "Escrever resumo"
+      - "Enviar para revisão"
+
+#-----------------------------------------------------------------------------
+# CONFIGURAÇÕES GLOBAIS
+#-----------------------------------------------------------------------------
+settings:
+  # Timezone para scheduler
+  timezone: "America/Sao_Paulo"
+  
+  # Modo de execução
+  # strict: executa exatamente no horário
+  # flexible: executa no próximo heartbeat após o horário
+  execution_mode: "flexible"
+  
+  # Notificações
+  notify_on:
+    - "failure"
+    - "completion"

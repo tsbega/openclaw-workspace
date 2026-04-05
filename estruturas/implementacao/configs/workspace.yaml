@@ -1,0 +1,240 @@
+# openclaw.yaml - Configuração do Workspace OpenClaw
+#==============================================================================
+# Configurações principais do workspace
+#==============================================================================
+
+version: "1.0"
+name: "meu-workspace"
+type: "personal"  # personal | professional | team
+
+#-----------------------------------------------------------------------------
+# Configuração do Agent
+#-----------------------------------------------------------------------------
+agent:
+  # Nome do agent (vai usar IDENTITY.md e SOUL.md)
+  name: "agent"
+  
+  # Modelo padrão
+  model: "minimax/MiniMax-M2.7"
+  
+  # Memória
+  memory:
+    enabled: true
+    retention:
+      # Manter daily notes por 90 dias
+      daily_notes_days: 90
+      # Tamanho máximo do MEMORY.md
+      memory_max_size: "10MB"
+      # Intervalo de limpeza automática
+      cleanup_interval: "weekly"
+    
+    # Hierarquia de memória
+    hierarchy:
+      # Session context (automático, não persiste)
+      session:
+        enabled: true
+        persist: false
+      
+      # Daily notes (logs brutos)
+      daily:
+        enabled: true
+        path: "memory/{date}.md"
+      
+      # Contextos especializados
+      context:
+        enabled: true
+        path: "memory/context/"
+      
+      # Memória curada de longo prazo
+      longterm:
+        enabled: true
+        file: "MEMORY.md"
+        # Info sobe para longterm após X referências
+        promote_after_refs: 3
+
+#-----------------------------------------------------------------------------
+# Sistema de Skills
+#-----------------------------------------------------------------------------
+skills:
+  # Tipo de manager: git-based | cli | manual
+  manager: "git-based"
+  
+  # Repositórios git (vai usar repos.yaml)
+  config_file: "skills/repos.yaml"
+  
+  # Skills instaladas
+  manifest_file: "skills/skills.yaml"
+  
+  # Auto-update de skills
+  auto_update: true
+  update_interval: "daily"
+  
+  # Pasta de skills instaladas
+  installed_dir: "skills/installed"
+  
+  # Pasta de skills disponíveis (clonadas)
+  available_dir: "skills/available"
+
+#-----------------------------------------------------------------------------
+# Heartbeats
+#-----------------------------------------------------------------------------
+heartbeat:
+  enabled: true
+  interval_minutes: 30
+  
+  # Tarefas em rotação
+  tasks:
+    - name: email-check
+      enabled: true
+      interval: 4  # A cada 4 heartbeats (~2h)
+      description: "Verificar emails importantes"
+    
+    - name: calendar-check
+      enabled: true
+      interval: 6  # A cada 6 heartbeats (~3h)
+      description: "Verificar próximos eventos"
+    
+    - name: notifications
+      enabled: true
+      interval: 3  # A cada 3 heartbeats (~1.5h)
+      description: "Checar notificações"
+    
+    - name: memory-maintenance
+      enabled: true
+      interval: 24  # Daily
+      description: "Manutenção de memória"
+
+#-----------------------------------------------------------------------------
+# Configurações de Memória (HEARTBEAT.md)
+#-----------------------------------------------------------------------------
+memory:
+  # Estado dos heartbeats
+  heartbeat_state_file: "memory/heartbeat-state.json"
+  
+  # Daily notes
+  daily_notes:
+    enabled: true
+    path: "memory/{YYYY-MM-DD}.md"
+    # Template de daily notes
+    template: |
+      # Daily Notes - {DATE}
+
+      ## Sessões
+      | Hora | Canal | Resumo |
+      |------|-------|--------|
+      | HH:MM | [Canal] | [Resumo] |
+
+      ## Tarefas
+      - [ ] [Tarefa]
+
+      ## Decisões
+      - [Decisão] — [Justificativa]
+
+      ## Notas
+      [Notas diversas]
+
+      ## Próximo Passo
+      [O que fazer a seguir]
+
+#-----------------------------------------------------------------------------
+# Channels (Canais de Comunicação)
+#-----------------------------------------------------------------------------
+channels:
+  # Telegram - configurado automaticamente
+  telegram:
+    enabled: true
+    
+  # WhatsApp - requer wacli configurado
+  whatsapp:
+    enabled: false
+    
+  # Slack - requer skill slack
+  slack:
+    enabled: false
+
+#-----------------------------------------------------------------------------
+# Integrações
+#-----------------------------------------------------------------------------
+integrations:
+  # Gmail via gog
+  gmail:
+    enabled: false
+    account: "seu@email.com"
+    # Configurar via: gog auth add
+    
+  # Google Calendar
+  calendar:
+    enabled: false
+    provider: "google"
+    
+  # Google Drive
+  drive:
+    enabled: false
+    provider: "google"
+    
+  # WhatsApp via wacli
+  whatsapp:
+    enabled: false
+    # Configurar via: wacli setup
+
+#-----------------------------------------------------------------------------
+# Backups
+#-----------------------------------------------------------------------------
+backup:
+  enabled: true
+  interval: "daily"  # daily | weekly | monthly
+  time: "02:00"  # HH:MM no timezone local
+  destination: "local"  # local | s3 | git
+  retention_days: 30
+  
+  # Se destination é s3:
+  # s3:
+  #   bucket: "my-workspace-backups"
+  #   region: "us-east-1"
+  
+  # Se destination é git:
+  # git:
+  #   remote: "origin"
+  #   branch: "backups"
+
+#-----------------------------------------------------------------------------
+# Logging
+#-----------------------------------------------------------------------------
+logging:
+  enabled: true
+  level: "info"  # debug | info | warn | error
+  path: "logs/"
+  
+  # Log de sessões
+  session_logs:
+    enabled: true
+    retention_days: 30
+    
+  # Log de erros
+  error_logs:
+    enabled: true
+    retention_days: 90
+    alert_on_error: false
+
+#-----------------------------------------------------------------------------
+# Segurança
+#-----------------------------------------------------------------------------
+security:
+  # Criptografar arquivos sensíveis
+  encrypt_sensitive: true
+  
+  # Não mostrar credenciais em logs
+  mask_credentials: true
+  
+  # Timeout de sessão inativa (minutos)
+  session_timeout: 60
+  
+  # Max tamanho de contexto (tokens)
+  max_context_tokens: 200000
+
+#-----------------------------------------------------------------------------
+# workspace.toml (OpenClaw native)
+#-----------------------------------------------------------------------------
+# Este arquivo pode complementar ou sobrescrever configurações
+# do OpenClaw Gateway. Consulte a documentação oficial para
+# opções específicas do gateway.
